@@ -121,6 +121,66 @@ main {
   text-decoration: underline;
 }
 
+.qr-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+}
+
+.qr-button:focus-visible,
+.qr-dialog-close:focus-visible {
+  outline: 2px solid #4169e1;
+  outline-offset: 3px;
+}
+
+.qr-dialog {
+  width: min(22rem, calc(100% - 2rem));
+  padding: 1.25rem;
+  border: 1px solid #e5e5e5;
+  border-radius: 0.75rem;
+  background-color: #ffffff;
+  color: #1f1f1f;
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.12);
+}
+
+.qr-dialog::backdrop {
+  background-color: rgba(31, 31, 31, 0.45);
+}
+
+.qr-dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.qr-dialog-header h2 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.qr-dialog-close {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #6d6d75;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.qr-dialog-image {
+  display: block;
+  width: 200px;
+  height: 200px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
 .hero-intro,
 .hero-title,
 .hero-subtitle {

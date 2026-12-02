@@ -36,9 +36,9 @@
                 <a class="project-link" href="https://jairusing.github.io/webdev-projects/bento/">
                   View Project <span aria-hidden="true">&rarr;</span>
                 </a>
-                <a class="btn btn-outline-dark btn-sm" href="https://api.qrserver.com/v1/create-qr-code/?size=1000x1000&amp;data=https%3A%2F%2Fjairusing.github.io%2Fwebdev-projects%2Fbento%2F" target="_blank" rel="noopener noreferrer">
+                <button class="project-link qr-button" type="button" data-project-name="Bento Image Gallery" data-project-url="https://jairusing.github.io/webdev-projects/bento/">
                   Scan QR
-                </a>
+                </button>
               </div>
             </div>
           </article>
@@ -50,9 +50,9 @@
                 <a class="project-link" href="https://jairusing.github.io/webdev-projects/JSON-Applied/">
                   View Project <span aria-hidden="true">&rarr;</span>
                 </a>
-                <a class="btn btn-outline-dark btn-sm" href="https://api.qrserver.com/v1/create-qr-code/?size=1000x1000&amp;data=https%3A%2F%2Fjairusing.github.io%2Fwebdev-projects%2FJSON-Applied%2F" target="_blank" rel="noopener noreferrer">
+                <button class="project-link qr-button" type="button" data-project-name="JSON Applied" data-project-url="https://jairusing.github.io/webdev-projects/JSON-Applied/">
                   Scan QR
-                </a>
+                </button>
               </div>
             </div>
           </article>
@@ -64,14 +64,47 @@
                 <a class="project-link" href="https://jairusing.github.io/webdev-projects/API/">
                   View Project <span aria-hidden="true">&rarr;</span>
                 </a>
-                <a class="btn btn-outline-dark btn-sm" href="https://api.qrserver.com/v1/create-qr-code/?size=1000x1000&amp;data=https%3A%2F%2Fjairusing.github.io%2Fwebdev-projects%2FAPI%2F" target="_blank" rel="noopener noreferrer">
+                <button class="project-link qr-button" type="button" data-project-name="Formula 1 Cars" data-project-url="https://jairusing.github.io/webdev-projects/API/">
                   Scan QR
-                </a>
+                </button>
               </div>
             </div>
           </article>
         </div>
       </section>
     </main>
+    <dialog class="qr-dialog" aria-labelledby="qr-dialog-title">
+      <div class="qr-dialog-header">
+        <h2 id="qr-dialog-title">Project QR Code</h2>
+        <button class="qr-dialog-close" type="button" aria-label="Close QR code">&times;</button>
+      </div>
+      <img class="qr-dialog-image" alt="" />
+    </dialog>
+    <script>
+      const qrDialog = document.querySelector(".qr-dialog");
+      const qrDialogTitle = document.querySelector("#qr-dialog-title");
+      const qrDialogImage = document.querySelector(".qr-dialog-image");
+
+      document.querySelectorAll(".qr-button").forEach((button) => {
+        button.addEventListener("click", () => {
+          const projectName = button.dataset.projectName;
+          const projectUrl = button.dataset.projectUrl;
+          qrDialogTitle.textContent = `${projectName} QR Code`;
+          qrDialogImage.alt = `QR code linking to ${projectName}`;
+          qrDialogImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=1000x1000&data=${encodeURIComponent(projectUrl)}`;
+          qrDialog.showModal();
+        });
+      });
+
+      document.querySelector(".qr-dialog-close").addEventListener("click", () => {
+        qrDialog.close();
+      });
+
+      qrDialog.addEventListener("click", (event) => {
+        if (event.target === qrDialog) {
+          qrDialog.close();
+        }
+      });
+    </script>
   </body>
 </html>
