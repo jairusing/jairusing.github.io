@@ -34,7 +34,7 @@
               <p>A responsive bento-style image gallery built with Bootstrap and custom CSS.</p>
               <div class="d-flex align-items-center gap-3">
                 <a class="project-link" href="https://jairusing.github.io/webdev-projects/bento/">
-                  View Project <span aria-hidden="true">&rarr;</span>
+                  View Project
                 </a>
                 <button class="project-link qr-button" type="button" data-project-name="Bento Image Gallery" data-project-url="https://jairusing.github.io/webdev-projects/bento/">
                   Scan QR
@@ -48,7 +48,7 @@
               <p>A web development project focused on applying JSON.</p>
               <div class="d-flex align-items-center gap-3">
                 <a class="project-link" href="https://jairusing.github.io/webdev-projects/JSON-Applied/">
-                  View Project <span aria-hidden="true">&rarr;</span>
+                  View Project
                 </a>
                 <button class="project-link qr-button" type="button" data-project-name="JSON Applied" data-project-url="https://jairusing.github.io/webdev-projects/JSON-Applied/">
                   Scan QR
@@ -62,7 +62,7 @@
               <p>An interactive 2026 Formula 1 car catalogue using the OpenF1 API.</p>
               <div class="d-flex align-items-center gap-3">
                 <a class="project-link" href="https://jairusing.github.io/webdev-projects/API/">
-                  View Project <span aria-hidden="true">&rarr;</span>
+                  View Project
                 </a>
                 <button class="project-link qr-button" type="button" data-project-name="Formula 1 Cars" data-project-url="https://jairusing.github.io/webdev-projects/API/">
                   Scan QR
@@ -91,7 +91,7 @@
           const projectUrl = button.dataset.projectUrl;
           qrDialogTitle.textContent = `${projectName} QR Code`;
           qrDialogImage.alt = `QR code linking to ${projectName}`;
-          qrDialogImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=1000x1000&data=${encodeURIComponent(projectUrl)}`;
+          qrDialogImage.src = `https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=${encodeURIComponent(projectUrl)}`;
           qrDialog.showModal();
         });
       });
